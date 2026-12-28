@@ -14,6 +14,8 @@ This version takes over the money code of [Monetra 3.0.0](https://github.com/zug
 - **`crossRate`** and **`arbitrageWarning`** - Derive an exchange rate from two others, and compare it with a direct quote.
 - **`convertWithFees`** - Convert with a spread and fees, and return `grossAmount`, `fees`, `netAmount` and `effectiveRate`.
 - `tests/security`, which tries to break each item under "Critical Financial Invariants" in the security policy.
+- Every active ISO 4217 currency that has a minor unit: 109 more, including CLF with four decimals, XOF, XAF, TND and RSD. The documentation already claimed this, but only 58 were built in.
+- An [AI policy](AI_POLICY.md).
 
 ### Changed
 
@@ -29,6 +31,7 @@ These calls used to return a wrong or misleading result, and now throw:
 
 Other changes:
 
+- The new currencies have fixed decimals like the others, so `registerCurrency` and `defineToken` refuse these codes with other decimals. If you registered one of them yourself, or named a token after one (such as `TOP`), check the decimals.
 - `Money` objects and registered currencies are frozen. They were only read-only in TypeScript.
 - `Money.equals` returns `false` for amounts with the same currency code but different decimals.
 - `Converter.convert` applies each rate as an exact fraction, with `HALF_EVEN`, instead of multiplying by a binary float.
