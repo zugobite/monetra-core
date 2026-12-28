@@ -45,7 +45,7 @@ const usd = money("100.00", "USD");
 const eur = money("50.00", "EUR");
 
 try {
-  usd.add(eur); // Error: Cannot add different currencies
+  usd.add(eur); // Throws CurrencyMismatchError
 } catch (error) {
   if (error instanceof CurrencyMismatchError) {
     console.log(error.expected); // "USD"
@@ -92,7 +92,7 @@ import { money, RoundingRequiredError, RoundingMode } from "monetra-core";
 const price = money("100.00", "USD");
 
 try {
-  price.divide(3); // Error: 100 / 3 = 33.333... requires rounding
+  price.divide(3); // Throws: 100 / 3 = 33.333... requires rounding
 } catch (error) {
   if (error instanceof RoundingRequiredError) {
     console.log(error.code); // "MONETRA_ROUNDING_REQUIRED"
@@ -139,7 +139,7 @@ import { money, InvalidPrecisionError } from "monetra-core";
 
 try {
   // USD has 2 decimal places
-  money("100.001", "USD"); // Error: Too many decimals
+  money("100.001", "USD"); // Throws: too many decimals
 } catch (error) {
   if (error instanceof InvalidPrecisionError) {
     console.log(error.code); // "MONETRA_INVALID_PRECISION"
@@ -159,7 +159,9 @@ try {
 import { money, RoundingMode } from "monetra-core";
 
 // Option 1: Round the input
-const amount = money("100.001", "USD", { rounding: RoundingMode.HALF_UP });
+const amount = money("1", "USD").multiply("100.001", {
+  rounding: RoundingMode.HALF_UP,
+});
 console.log(amount.format()); // "$100.00"
 
 // Option 2: Validate input before creating
@@ -177,7 +179,7 @@ if (validateDecimalPlaces("100.001", 2)) {
 
 ### InsufficientFundsError
 
-Thrown when an operation would result in a negative balance:
+For your own balance checks. `monetra-core` never throws it, because a negative amount is valid:
 
 ```typescript
 import { money, InsufficientFundsError } from "monetra-core";
@@ -198,7 +200,7 @@ try {
 }
 ```
 
-**When it occurs:**
+**When to throw it:**
 
 - Withdrawal exceeds available balance
 - Transfer amount exceeds source balance
@@ -223,39 +225,17 @@ if (balance.greaterThanOrEqual(withdrawal)) {
 
 ### OverflowError
 
-Thrown when arithmetic exceeds safe integer bounds:
+For your own limits. `monetra-core` never throws it, because `BigInt` amounts have no maximum:
 
 ```typescript
-import { money, OverflowError } from "monetra-core";
+import { money, Money, OverflowError } from "monetra-core";
 
-try {
-  const huge = money("999999999999999999999999", "USD");
-  huge.multiply(999999999999); // Error: Result too large
-} catch (error) {
-  if (error instanceof OverflowError) {
-    console.log(error.code); // "MONETRA_OVERFLOW"
-    console.log(error.message);
-  }
-}
-```
+const MAX_AMOUNT = money("1000000000.00", "USD");
 
-**When it occurs:**
-
-- Multiplication of very large amounts
-- Exponentiation with large values
-- Repeated operations accumulating large results
-
-**Solution:**
-
-```typescript
-// Break operations into smaller steps
-// or use reasonable application limits
-const MAX_AMOUNT = 1_000_000_000_00n; // $1 billion in cents
-
-function safeMultiply(m: Money, factor: number): Money | null {
-  const result = m.multiply(factor);
-  if (result.minor > MAX_AMOUNT) {
-    return null; // Handle overflow case
+function multiplyWithinLimit(amount: Money, factor: number): Money {
+  const result = amount.multiply(factor);
+  if (result.greaterThan(MAX_AMOUNT)) {
+    throw new OverflowError("Amount is above the limit");
   }
   return result;
 }
@@ -302,8 +282,9 @@ try {
 | `MONETRA_CURRENCY_MISMATCH`  | `MonetraErrorCode.CURRENCY_MISMATCH`  | Operations on different currencies |
 | `MONETRA_ROUNDING_REQUIRED`  | `MonetraErrorCode.ROUNDING_REQUIRED`  | Division requires rounding mode    |
 | `MONETRA_INVALID_PRECISION`  | `MonetraErrorCode.INVALID_PRECISION`  | Too many decimal places            |
-| `MONETRA_INSUFFICIENT_FUNDS` | `MonetraErrorCode.INSUFFICIENT_FUNDS` | Not enough balance                 |
-| `MONETRA_OVERFLOW`           | `MonetraErrorCode.OVERFLOW`           | Arithmetic overflow                |
+| `MONETRA_INVALID_ARGUMENT`   | `MonetraErrorCode.INVALID_ARGUMENT`   | A value that cannot be used        |
+| `MONETRA_INSUFFICIENT_FUNDS` | `MonetraErrorCode.INSUFFICIENT_FUNDS` | For your own balance checks        |
+| `MONETRA_OVERFLOW`           | `MonetraErrorCode.OVERFLOW`           | For your own limits                |
 
 ---
 
@@ -521,6 +502,7 @@ const userMessages: Record<MonetraErrorCode, string> = {
   [MonetraErrorCode.INSUFFICIENT_FUNDS]:
     "Not enough balance for this transaction",
   [MonetraErrorCode.OVERFLOW]: "Amount is too large to process",
+  [MonetraErrorCode.INVALID_ARGUMENT]: "Please check the value you entered",
 };
 
 function getUserMessage(error: MonetraError): string {

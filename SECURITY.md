@@ -6,6 +6,7 @@ The following versions of `monetra-core` are currently supported with security u
 
 | Version | Supported          |
 | ------- | ------------------ |
+| 0.2.x   | :white_check_mark: |
 | 0.1.x   | :white_check_mark: |
 
 We recommend always using the latest stable release.
@@ -34,6 +35,8 @@ Since Monetra is a financial library handling monetary calculations, we consider
 - **Overflow/Underflow**: Any operation that results in incorrect values due to integer limits (though BigInt mitigates this, implementation bugs are possible).
 - **Allocation Discrepancy**: Any allocation that doesn't sum exactly to the original amount (penny loss/gain).
 
+Each item has tests that try to break it, in [`tests/security`](tests/security). Run them with `pnpm test:security`.
+
 ### Out of Scope
 
 The following are **not** considered security vulnerabilities:
@@ -48,7 +51,7 @@ When using Monetra in your application:
 
 1. **Always specify rounding modes** explicitly for division and percentage operations.
 2. **Validate currency codes** before creating Money objects from user input.
-3. **Use the Ledger's `verify()` method** before trusting restored snapshots.
+3. **Read amounts typed by people with `parseLocaleString()`**, which refuses text that is not clearly one amount.
 4. **Keep Monetra updated** to receive the latest security patches.
 
 ## Acknowledgments

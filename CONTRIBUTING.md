@@ -18,11 +18,15 @@ First off, thanks for taking the time to contribute! `monetra-core` is a precisi
 
 ### Issue Tracking & Roadmap
 
-We use [GitHub Projects](https://github.com/zugobite/monetra.core) to track our roadmap and active development.
+We use [GitHub Projects](https://github.com/zugobite/monetra-core) to track our roadmap and active development.
 
 - **Before starting work**: Please check the "In Progress" column to ensure no one else is working on the same task.
 - **Picking up an issue**: Comment on the issue asking to be assigned, so we can move it to "In Progress".
 - **Status Updates**: Check the board for the latest status on features and bugs.
+
+### Using AI
+
+AI tools are welcome. Say so in the pull request, and read the [AI Policy](AI_POLICY.md) first.
 
 ### Code Style
 

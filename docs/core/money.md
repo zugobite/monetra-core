@@ -8,7 +8,7 @@ The `Money` class is the core of Monetra, representing an immutable monetary val
 
 - [Creating Money](#creating-money)
   - [money() Helper](#money-helper)
-  - [fromMinor()](#frommminor)
+  - [fromMinor()](#fromminor)
   - [fromMajor()](#frommajor)
   - [fromFloat()](#fromfloat)
   - [zero()](#zero)
@@ -26,16 +26,16 @@ The `Money` class is the core of Monetra, representing an immutable monetary val
   - [equals()](#equals)
   - [compare()](#compare)
   - [greaterThan()](#greaterthan)
-  - [lessThan()](#lessthan)
+  - [lessThan()](#greaterthan)
   - [isPositive()](#ispositive)
-  - [isNegative()](#isnegative)
-  - [isZero()](#iszero)
+  - [isNegative()](#ispositive)
+  - [isZero()](#ispositive)
 - [Allocation](#allocation)
   - [split()](#split)
   - [allocate()](#allocate)
 - [Static Methods](#static-methods)
   - [Money.min()](#moneymin)
-  - [Money.max()](#moneymax)
+  - [Money.max()](#moneymin)
 - [Formatting & Serialization](#formatting)
   - [format()](#format)
   - [toJSON()](#tojson)
@@ -132,7 +132,7 @@ static fromMinor(minor: bigint | number, currency: Currency | string): Money
 
 **Parameters:**
 
-- `minor` - Amount in minor units
+- `minor` - Amount in minor units. Must be a whole number. Use a `BigInt` beyond `Number.MAX_SAFE_INTEGER`, where a number is no longer exact
 - `currency` - Currency code or object
 
 **Returns:** A new `Money` instance
@@ -214,7 +214,7 @@ const large = Money.fromMajor("1000000.00", "USD"); // $1,000,000.00
 try {
   Money.fromMajor("10.505", "USD"); // Too many decimals for USD
 } catch (e) {
-  console.log(e.message); // "Invalid precision"
+  console.log(e.message); // "Precision 3 exceeds currency decimals 2"
 }
 ```
 
@@ -1117,7 +1117,7 @@ amount.format({ symbol: false }); // "1,234.56"
 
 // Euro example
 const euro = money("1234.56", "EUR");
-euro.format(); // "€1,234.56"
+euro.format(); // "1.234,56 €" (EUR defaults to de-DE)
 euro.format({ locale: "de-DE" }); // "1.234,56 €"
 ```
 
@@ -1197,6 +1197,5 @@ console.log(amount.currency.symbol); // "$"
 
 ## Next Steps
 
-- **[Currency API](./currency.md)** — Currency registry and custom tokens
-- **[Allocation Guide](../guides/allocation.md)** — Advanced splitting techniques
-- **[Error Handling Guide](../guides/error-handling.md)** — Typed errors and recovery
+- **[Error Handling](../guides/error-handling.md)** - Error classes and codes
+- **[Allocation Guide](../guides/allocation.md)** - Advanced splitting techniques

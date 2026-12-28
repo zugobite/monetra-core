@@ -4,7 +4,7 @@
 
 Precision BigInt money for TypeScript. Immutable, integer-based monetary values with ISO 4217 currencies, allocation, rounding, formatting, and custom token support. Zero dependencies.
 
-[![CI](https://github.com/zugobite/monetra.core/actions/workflows/ci.yml/badge.svg)](https://github.com/zugobite/monetra.core/actions/workflows/ci.yml)
+[![CI](https://github.com/zugobite/monetra-core/actions/workflows/ci.yml/badge.svg)](https://github.com/zugobite/monetra-core/actions/workflows/ci.yml)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-brightgreen.svg)]()
 
 ### Package Information
@@ -22,13 +22,13 @@ Precision BigInt money for TypeScript. Immutable, integer-based monetary values 
 
 **🔒 Immutable by Design** — Every operation returns a new `Money` instance. No mutation, no surprises.
 
-**🌍 ISO 4217 Built-in** — 60+ currencies with correct decimal precision out of the box, plus custom token support for crypto (up to 18 decimals).
+**🌍 ISO 4217 Built-in** — Every active ISO 4217 currency with its official number of decimals, plus custom token support for crypto (up to 18 decimals).
 
 **⚖️ Lossless Allocation** — Split money across recipients without losing a single cent. Remainder is distributed deterministically.
 
-**🎯 Explicit Rounding** — Six rounding modes (`HALF_UP`, `HALF_DOWN`, `HALF_EVEN`, `FLOOR`, `CEIL`, `TRUNCATE`). No silent precision loss.
+**🎯 Explicit Rounding** — Six rounding modes (`HALF_UP`, `HALF_DOWN`, `HALF_EVEN`, `FLOOR`, `CEIL`, `TRUNCATE`). `multiply` and `divide` refuse to round until you choose one.
 
-**📦 Zero Dependencies** — No supply chain risks. No transitive vulnerabilities. Just TypeScript.
+**📦 Zero Dependencies** — Nothing else gets installed, so there are no transitive packages to audit. The published code is not minified, so you can read it.
 
 ```typescript
 import { money, Money } from "monetra-core";
@@ -77,7 +77,7 @@ pnpm add monetra-core
 
 ### Currency & Tokens
 
-- ISO 4217 currency registry with 60+ currencies
+- Every active ISO 4217 currency that has a minor unit
 - Automatic decimal precision handling (0–18 decimals)
 - Custom token definitions via `defineToken()` for crypto and loyalty points
 - Built-in presets: ETH (18 decimals), BTC (8), USDC (6), USDT (6)
@@ -85,13 +85,14 @@ pnpm add monetra-core
 ### Allocation
 
 - Deterministic splitting across any number of ratios
-- Remainder distributed fairly — total always equals the original amount
+- Parts always add up to the original amount, also for refunds and other negative amounts
 - Percentage helpers: `percentage()`, `addPercent()`, `subtractPercent()`, `split()`
 
 ### Rounding
 
 - Six explicit modes: `HALF_UP`, `HALF_DOWN`, `HALF_EVEN`, `FLOOR`, `CEIL`, `TRUNCATE`
-- Required on lossy operations (division) — no silent precision loss
+- Required when `multiply` or `divide` does not come out even
+- Percentages, conversions and `fromFloat` round by default. See the [API reference](docs/core/money.md)
 
 ### Formatting & Parsing
 
@@ -104,13 +105,15 @@ pnpm add monetra-core
 
 - `Converter` class with exchange rate management
 - Historical rate support via `addHistoricalRate()`
+- `crossRate()` and `convertWithFees()` for currency pairs, spreads and fees
 - `MoneyBag` for aggregating values across currencies
 - Type-safe currency mismatch prevention
 
 ### Error Handling
 
 - Custom error classes with error codes for programmatic handling
-- `CurrencyMismatchError`, `InvalidArgumentError`, `OverflowError`, `RoundingRequiredError`, `InsufficientFundsError`, `InvalidPrecisionError`
+- `CurrencyMismatchError`, `InvalidArgumentError`, `RoundingRequiredError`, `InvalidPrecisionError`
+- `InsufficientFundsError` and `OverflowError` for your own checks. The library does not throw them
 
 ---
 
@@ -135,14 +138,12 @@ console.log(total.format()); // "$53.97"
 ```typescript
 import { Money, Converter } from "monetra-core";
 
-const converter = new Converter("USD");
-converter.setRate("EUR", 0.92);
-converter.setRate("GBP", 0.79);
+const converter = new Converter("USD", { EUR: 0.92, GBP: 0.79 });
 
 const usd = Money.fromMajor("100", "USD");
 const eur = converter.convert(usd, "EUR");
 
-console.log(eur.format()); // "€92.00"
+console.log(eur.format({ locale: "en-US" })); // "€92.00"
 ```
 
 ### Custom Tokens
@@ -152,7 +153,6 @@ import { defineToken, money } from "monetra-core";
 
 defineToken({
   code: "LOYALTY",
-  name: "Loyalty Points",
   decimals: 0,
   symbol: "★",
 });
@@ -210,6 +210,12 @@ pnpm test
 # Run property-based verification
 pnpm test:property
 
+# Run the hostile input and invariant tests
+pnpm test:security
+
+# Check the built package (run pnpm build first)
+pnpm test:package
+
 # Run coverage report
 pnpm test:coverage
 ```
@@ -235,6 +241,8 @@ Please review our [Code of Conduct](CODE_OF_CONDUCT.md) before contributing.
 ## Security
 
 Report security vulnerabilities according to our [Security Policy](SECURITY.md).
+
+Attackers now use AI to find weaknesses, so we use it to look for them first. Our [AI Policy](AI_POLICY.md) explains how, and what it does not guarantee.
 
 ---
 
