@@ -11,7 +11,7 @@ Precision BigInt money for TypeScript. Zero dependencies.
 It provides everything you need for correct money handling:
 
 - **Money** — Immutable, integer-based monetary value object
-- **Currency** — ISO 4217 registry with 60+ built-in currencies
+- **Currency** — Every active ISO 4217 currency built in
 - **Tokens** — Custom currency definitions for crypto, loyalty points, etc.
 - **Allocation** — Lossless splitting of monetary values
 - **Rounding** — Six explicit rounding modes, required when `multiply` or `divide` does not come out even
