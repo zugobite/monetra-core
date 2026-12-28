@@ -6,6 +6,7 @@ The following versions of `monetra-core` are currently supported with security u
 
 | Version | Supported          |
 | ------- | ------------------ |
+| 0.2.x   | :white_check_mark: |
 | 0.1.x   | :white_check_mark: |
 
 We recommend always using the latest stable release.
