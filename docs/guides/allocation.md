@@ -9,7 +9,7 @@ When you need to divide money among multiple parties, simple division often lead
 - [The Problem](#problem)
 - [Equal Splitting](#equal-splitting)
 - [Ratio-Based Allocation](#ratio-allocation)
-- [Practical Examples](#examples)
+  - [Practical Examples](#practical-examples)
 - [Advanced Patterns](#advanced)
 
 ---

@@ -104,12 +104,11 @@ amount.toDecimalString();           // "1234.56"
 ```typescript
 import { Money, Converter } from "monetra-core";
 
-const converter = new Converter("USD");
-converter.setRate("EUR", 0.92);
+const converter = new Converter("USD", { EUR: 0.92 });
 
 const usd = Money.fromMajor("100", "USD");
 const eur = converter.convert(usd, "EUR");
-console.log(eur.format()); // "€92.00"
+console.log(eur.format({ locale: "en-US" })); // "€92.00"
 ```
 
 ### Custom Tokens
@@ -119,7 +118,6 @@ import { defineToken, money } from "monetra-core";
 
 defineToken({
   code: "LOYALTY",
-  name: "Loyalty Points",
   decimals: 0,
   symbol: "★",
 });

@@ -74,15 +74,15 @@ Every `Money` instance is bound to a currency. The currency determines:
 Arithmetic between different currencies is not allowed and throws a `CurrencyMismatchError`:
 
 ```typescript
+import { Converter, money } from "monetra-core";
+
 const usd = money("10.00", "USD");
 const eur = money("10.00", "EUR");
 
-usd.add(eur); // ❌ Throws CurrencyMismatchError
+// usd.add(eur); // ❌ Throws CurrencyMismatchError
 
 // Use a Converter for cross-currency operations
-import { Converter } from "monetra-core";
-const converter = new Converter("USD");
-converter.setRate("EUR", 0.92);
+const converter = new Converter("USD", { EUR: 0.92 });
 const converted = converter.convert(eur, "USD");
 usd.add(converted); // ✅ Both are USD now
 ```
@@ -156,7 +156,7 @@ try {
   if (e instanceof CurrencyMismatchError) {
     console.log(e.expected); // "USD"
     console.log(e.received); // "EUR"
-    console.log(e.code);     // "CURRENCY_MISMATCH"
+    console.log(e.code);     // "MONETRA_CURRENCY_MISMATCH"
   }
 }
 ```

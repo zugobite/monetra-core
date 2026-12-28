@@ -14,7 +14,7 @@ It provides everything you need for correct money handling:
 - **Currency** — ISO 4217 registry with 60+ built-in currencies
 - **Tokens** — Custom currency definitions for crypto, loyalty points, etc.
 - **Allocation** — Lossless splitting of monetary values
-- **Rounding** — Six explicit rounding modes with no silent precision loss
+- **Rounding** — Six explicit rounding modes, required when `multiply` or `divide` does not come out even
 - **Formatting** — Locale-aware display and parsing
 - **Conversion** — Multi-currency exchange with rate management
 - **Errors** — Typed error classes with codes for programmatic handling
@@ -82,7 +82,7 @@ See the full [Library Comparison](./comparison.md).
 
 ## License
 
-MIT © [Monetra Contributors](https://github.com/zugobite/monetra.core)
+MIT © [Monetra Contributors](https://github.com/zugobite/monetra-core)
 
 ---
 

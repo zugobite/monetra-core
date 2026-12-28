@@ -6,15 +6,19 @@
 
 ## Core Operations
 
+Measured on an Apple M4 Pro with Node.js 26. Expect other figures on your machine.
+
 | Operation              | Throughput              | Notes                                    |
 | ---------------------- | ----------------------- | ---------------------------------------- |
-| Addition               | ~38 million ops/sec     | BigInt addition on minor units           |
-| Subtraction            | ~40 million ops/sec     | BigInt subtraction on minor units        |
-| Multiplication         | ~8 million ops/sec      | BigInt multiplication with scaling       |
-| Division               | ~8 million ops/sec      | BigInt division with rounding            |
-| Equality check         | ~50 million ops/sec     | BigInt comparison                        |
-| Object creation        | ~37 million ops/sec     | `Money.fromMinor()`                      |
-| String parsing         | ~10 million ops/sec     | `money("19.99", "USD")`                  |
+| Addition               | ~32 million ops/sec     | BigInt addition on minor units           |
+| Subtraction            | ~30 million ops/sec     | BigInt subtraction on minor units        |
+| Multiplication         | ~37 million ops/sec     | By a whole number                        |
+| Multiplication         | ~10 million ops/sec     | By a decimal string, with rounding       |
+| Division               | ~34 million ops/sec     | By a whole number, with rounding         |
+| Equality check         | ~84 million ops/sec     | BigInt comparison                        |
+| Object creation        | ~34 million ops/sec     | `Money.fromMinor()`                      |
+| String parsing         | ~8 million ops/sec      | `money("19.99", "USD")`                  |
+| Formatting             | ~18,000 ops/sec         | `format()`, which uses `Intl`            |
 
 ---
 
@@ -22,10 +26,10 @@
 
 | Recipients | Throughput                    |
 | ---------- | ----------------------------- |
-| 3          | ~2.1 million splits/sec       |
-| 10         | ~819,000 splits/sec           |
-| 1,000      | ~8,900 splits/sec             |
-| 10,000     | ~884 splits/sec               |
+| 3          | ~3.5 million splits/sec       |
+| 10         | ~1.4 million splits/sec       |
+| 1,000      | ~9,900 splits/sec             |
+| 10,000     | ~910 splits/sec               |
 
 ---
 
