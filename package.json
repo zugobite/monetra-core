@@ -21,8 +21,10 @@
     "build": "tsup && tsc --emitDeclarationOnly --outDir dist",
     "test": "vitest --run",
     "test:property": "vitest --run tests/money/PropertyBased.test.ts",
+    "test:security": "vitest --run tests/security",
     "test:watch": "vitest",
     "test:coverage": "vitest --run --coverage",
+    "test:package": "node --disallow-code-generation-from-strings scripts/smoke.mjs",
     "lint": "tsc --noEmit",
     "format": "prettier --write \"src/**/*.ts\"",
     "prepublishOnly": "pnpm run build"
@@ -43,28 +45,26 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE",
-    "CHANGELOG.md"
+    "LICENSE"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/zugobite/monetra.core.git"
+    "url": "git+https://github.com/zugobite/monetra-core.git"
   },
   "bugs": {
-    "url": "https://github.com/zugobite/monetra.core/issues"
+    "url": "https://github.com/zugobite/monetra-core/issues"
   },
-  "homepage": "https://github.com/zugobite/monetra.core#readme",
-
+  "homepage": "https://github.com/zugobite/monetra-core#readme",
   "author": "Zascia Hugo",
   "license": "MIT",
   "devDependencies": {
-    "@types/node": "^25.2.1",
-    "@vitest/coverage-v8": "4.1.4",
-    "fast-check": "^4.5.3",
-    "prettier": "^3.8.1",
-    "tsup": "^8.0.0",
-    "vitest": "~4.1.4",
-    "typescript": "^6.0.2"
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "^4.11.1",
+    "prettier": "^3.10.3",
+    "tsup": "^9.0.0",
+    "typescript": "^7.1.2",
+    "vitest": "~5.1.2"
   },
   "engines": {
     "node": ">=18"
