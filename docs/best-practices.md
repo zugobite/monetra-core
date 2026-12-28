@@ -122,7 +122,7 @@ price.divide(3, { rounding: RoundingMode.HALF_UP });
 
 ```typescript
 // ❌ Money is immutable — this does nothing
-price.add(tax); // return value discarded
+price.add(tax);
 
 // ✅ Capture the result
 const total = price.add(tax);

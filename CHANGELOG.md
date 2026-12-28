@@ -5,6 +5,48 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+This version takes over the money code of [Monetra 3.0.0](https://github.com/zugobite/monetra/releases/tag/v3.0.0). Version 0.1.0 was a copy of 2.3.0 and has the calculation errors listed under Fixed.
+
+### Added
+
+- **`crossRate`** and **`arbitrageWarning`** - Derive an exchange rate from two others, and compare it with a direct quote.
+- **`convertWithFees`** - Convert with a spread and fees, and return `grossAmount`, `fees`, `netAmount` and `effectiveRate`.
+- `tests/security`, which tries to break each item under "Critical Financial Invariants" in the security policy.
+
+### Changed
+
+These calls used to return a wrong or misleading result, and now throw:
+
+- Multiplying or dividing by a string that is not a plain decimal, such as `""` (was `0`) or `"0x10"` (was `16`).
+- `Money.fromMinor` and `Money.reviver` with anything but a whole number, such as `""`, `"0x10"` or `true`, and `Money.fromMinor` with a number beyond `Number.MAX_SAFE_INTEGER`. Pass a `BigInt` there.
+- `Money.reviver` when the stored `precision` differs from the decimals of the registered currency.
+- Combining amounts with the same currency code but different decimals.
+- `Converter.convert` with an exchange rate that is zero, negative or not finite.
+- `parseLocaleString` with more than one amount, such as `"$5 or $9"`, with scientific notation, or with digit groups that do not fit the locale, such as `"12,34"` for en-US (was `1234`).
+- `registerCurrency` and `defineToken` for an ISO 4217 code with other decimals than the standard, and `defineToken` with decimals that are not a whole number of zero or more.
+
+Other changes:
+
+- `Money` objects and registered currencies are frozen. They were only read-only in TypeScript.
+- `Money.equals` returns `false` for amounts with the same currency code but different decimals.
+- `Converter.convert` applies each rate as an exact fraction, with `HALF_EVEN`, instead of multiplying by a binary float.
+- Several calls that already failed on invalid input throw `InvalidArgumentError` instead of `SyntaxError` or `RangeError`.
+- The published code is no longer minified, so you can read what you install. `CHANGELOG.md` is no longer in the package.
+
+### Fixed
+
+- Allocating or splitting a negative amount lost minor units: -$1.00 split three ways summed to -$0.99.
+- `percentage`, `addPercent` and `subtractPercent` could round an exact half the wrong way.
+- `Money.fromFloat` ignored its `rounding` option. It also rounds the decimal value now: `1.005` is $1.01 (was $1.00).
+- `parseLocaleString` dropped the sign for the Unicode minus (used in Swedish, for example) and for a trailing minus, and read `"1e5"` as `15`.
+- `money(".-5", "USD")` was accepted and gave -$0.05.
+- Locales with their own digits, such as Arabic and Bengali, no longer mix two digit scripts in one amount.
+- Tokens defined through `"monetra-core/tokens"` were unknown to `"monetra-core"`.
+- Errors lost their class name in the published build. `error.name` was `"I"` instead of `"CurrencyMismatchError"`.
+- Documentation: examples used `new Converter("USD")` and `setRate()`, which do not exist, about 30 stated results were wrong, and a sample for cleaning up user input turned `€ 999,99` into €99,999.
+
 ## [0.1.0] - 2026-02-07
 
 ### Added

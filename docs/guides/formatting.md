@@ -31,7 +31,7 @@ const yen = money("123456", "JPY");
 console.log(yen.format()); // "¥123,456"
 
 const euro = money("1234.56", "EUR");
-console.log(euro.format()); // "€1,234.56"
+console.log(euro.format()); // "1.234,56 €"
 ```
 
 ### Format Signature
@@ -57,11 +57,11 @@ const amount = money("1234567.89", "USD");
 
 // Different locales
 console.log(amount.format({ locale: "en-US" })); // "$1,234,567.89"
-console.log(amount.format({ locale: "en-GB" })); // "US$1,234,567.89"
+console.log(amount.format({ locale: "en-GB" })); // "$1,234,567.89"
 console.log(amount.format({ locale: "de-DE" })); // "1.234.567,89 $"
 console.log(amount.format({ locale: "fr-FR" })); // "1 234 567,89 $US"
 console.log(amount.format({ locale: "ja-JP" })); // "$1,234,567.89"
-console.log(amount.format({ locale: "ar-SA" })); // "١٬٢٣٤٬٥٦٧٫٨٩ US$"
+console.log(amount.format({ locale: "ar-SA" })); // "١٬٢٣٤٬٥٦٧٫٨٩ $"
 
 // Euro with different locales
 const euro = money("1234.56", "EUR");
@@ -175,72 +175,32 @@ import { money, Money } from "monetra-core";
 
 // Parse from string (major units)
 const a = money("10.50", "USD"); // $10.50
-const b = money("1,234.56", "USD"); // Note: May not work with commas
+// money("1,234.56", "USD") throws: use parseLocaleString for text typed by people
 
 // Use Money.fromMajor for explicit parsing
 const c = Money.fromMajor("10.50", "USD"); // $10.50
-
-// Clean user input before parsing
-function parseUserInput(input: string, currency: string): Money {
-  // Remove currency symbols, spaces, and thousand separators
-  const cleaned = input
-    .replace(/[$€£¥]/g, "")
-    .replace(/\s/g, "")
-    .replace(/,/g, ""); // Assumes US format - be careful!
-
-  return Money.fromMajor(cleaned, currency);
-}
-
-console.log(parseUserInput("$1,234.56", "USD").format()); // "$1,234.56"
-console.log(parseUserInput("€ 999,99", "EUR").format()); // Note: Careful with EU format!
 ```
 
 ### Locale-Aware Parsing
 
+`parseLocaleString` reads an amount the way people write it in a locale, and throws when the text is not clearly one amount. Do not strip commas yourself: `€ 999,99` would become €99,999.
+
 ```typescript
-import { money, Money } from "monetra-core";
+import { Money, parseLocaleString } from "monetra-core";
 
-/**
- * Parse money from a localized string
- */
-function parseLocalized(
-  input: string,
-  currency: string,
-  locale: string
-): Money {
-  // Get locale's number format
-  const formatter = new Intl.NumberFormat(locale);
-  const parts = formatter.formatToParts(1234.56);
-
-  const groupSep = parts.find((p) => p.type === "group")?.value || ",";
-  const decimalSep = parts.find((p) => p.type === "decimal")?.value || ".";
-
-  // Clean input based on locale
-  let cleaned = input
-    .replace(/[^\d.,\-]/g, "") // Keep only digits, dots, commas, minus
-    .replace(new RegExp(`\\${groupSep}`, "g"), ""); // Remove thousand separators
-
-  // Normalize decimal separator
-  if (decimalSep !== ".") {
-    cleaned = cleaned.replace(decimalSep, ".");
-  }
-
-  return Money.fromMajor(cleaned, currency);
+function parseLocalized(text: string, currency: string, locale: string): Money {
+  return Money.fromMajor(parseLocaleString(text, { locale }), currency);
 }
 
-// US format
-console.log(parseLocalized("$1,234.56", "USD", "en-US").format());
-// "$1,234.56"
-
-// German format
-console.log(parseLocalized("1.234,56 €", "EUR", "de-DE").format());
-// "€1,234.56"
+console.log(parseLocalized("$1,234.56", "USD", "en-US").toDecimalString()); // "1234.56"
+console.log(parseLocalized("1.234,56 €", "EUR", "de-DE").toDecimalString()); // "1234.56"
+console.log(parseLocalized("€ 999,99", "EUR", "de-DE").toDecimalString()); // "999.99"
 ```
 
 ### From Form Inputs
 
 ```typescript
-import { Money, money } from "monetra-core";
+import { Money, money, parseLocaleString } from "monetra-core";
 
 interface MoneyInputResult {
   money: Money | null;
@@ -265,9 +225,11 @@ function validateMoneyInput(
   }
 
   try {
-    // Clean and parse
-    const cleaned = value.replace(/[^\d.\-]/g, "");
-    const parsed = Money.fromMajor(cleaned, currency);
+    // Throws if the text is not clearly one amount
+    const parsed = Money.fromMajor(
+      parseLocaleString(value, { locale: "en-US" }),
+      currency,
+    );
 
     // Validate range
     if (options?.min && parsed.lessThan(options.min)) {
@@ -437,4 +399,4 @@ console.log(formatAccounting(money("-1234.56", "USD"))); // "($1,234.56)"
 
 - **[Allocation Guide](./allocation.md)** - Splitting money
 - **[Custom Tokens](./custom-tokens.md)** - Define custom currencies
-- **[API Reference](../api/money.md)** - Full Money API
+- **[API Reference](../core/money.md)** - Full Money API
