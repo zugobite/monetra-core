@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   Converter,
@@ -31,8 +31,8 @@ describe("silent rounding", () => {
       denominator: 10n ** BigInt(scale),
     }));
 
-  it("never happens in multiply and divide without a rounding mode", () => {
-    fc.assert(
+  it("never happens in multiply and divide without a rounding mode", async () => {
+    await fc.assert(
       fc.property(minor, factor, (value, by) => {
         const exact = (top: bigint, bottom: bigint, run: () => Money) => {
           if (top % bottom === 0n) expect(run().minor).toBe(top / bottom);
@@ -49,8 +49,8 @@ describe("silent rounding", () => {
     );
   });
 
-  it("is off by less than one minor unit when a mode is given", () => {
-    fc.assert(
+  it("is off by less than one minor unit when a mode is given", async () => {
+    await fc.assert(
       fc.property(
         minor,
         factor,
@@ -91,9 +91,9 @@ describe("currency mismatch", () => {
 });
 
 describe("overflow", () => {
-  it("does not exist: results match plain BigInt at any size", () => {
+  it("does not exist: results match plain BigInt at any size", async () => {
     const huge = fc.bigInt({ min: -(2n ** 512n), max: 2n ** 512n });
-    fc.assert(
+    await fc.assert(
       fc.property(
         huge,
         huge,
@@ -118,8 +118,8 @@ describe("overflow", () => {
 });
 
 describe("allocation discrepancy", () => {
-  it("does not exist for any amount, sign or weights", () => {
-    fc.assert(
+  it("does not exist for any amount, sign or weights", async () => {
+    await fc.assert(
       fc.property(
         minor,
         // Up to three decimals. Scientific notation is refused on purpose
@@ -145,8 +145,8 @@ describe("allocation discrepancy", () => {
     );
   });
 
-  it("does not exist when splitting, and parts differ by one unit at most", () => {
-    fc.assert(
+  it("does not exist when splitting, and parts differ by one unit at most", async () => {
+    await fc.assert(
       fc.property(minor, fc.integer({ min: 1, max: 200 }), (value, ways) => {
         const parts = usd(value)
           .split(ways)
