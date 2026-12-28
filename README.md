@@ -22,7 +22,7 @@ Precision BigInt money for TypeScript. Immutable, integer-based monetary values 
 
 **🔒 Immutable by Design** — Every operation returns a new `Money` instance. No mutation, no surprises.
 
-**🌍 ISO 4217 Built-in** — 60+ currencies with correct decimal precision out of the box, plus custom token support for crypto (up to 18 decimals).
+**🌍 ISO 4217 Built-in** — Every active ISO 4217 currency with its official number of decimals, plus custom token support for crypto (up to 18 decimals).
 
 **⚖️ Lossless Allocation** — Split money across recipients without losing a single cent. Remainder is distributed deterministically.
 
@@ -77,7 +77,7 @@ pnpm add monetra-core
 
 ### Currency & Tokens
 
-- ISO 4217 currency registry with 60+ currencies
+- Every active ISO 4217 currency that has a minor unit
 - Automatic decimal precision handling (0–18 decimals)
 - Custom token definitions via `defineToken()` for crypto and loyalty points
 - Built-in presets: ETH (18 decimals), BTC (8), USDC (6), USDT (6)
@@ -241,6 +241,8 @@ Please review our [Code of Conduct](CODE_OF_CONDUCT.md) before contributing.
 ## Security
 
 Report security vulnerabilities according to our [Security Policy](SECURITY.md).
+
+Attackers now use AI to find weaknesses, so we use it to look for them first. Our [AI Policy](AI_POLICY.md) explains how, and what it does not guarantee.
 
 ---
 
