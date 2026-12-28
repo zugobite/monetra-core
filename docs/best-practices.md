@@ -179,10 +179,10 @@ test("prevents currency mixing", () => {
 Use `fast-check` to verify mathematical invariants:
 
 ```typescript
-import fc from "fast-check";
+import * as fc from "fast-check";
 
-test("addition is commutative", () => {
-  fc.assert(
+test("addition is commutative", async () => {
+  await fc.assert(
     fc.property(fc.bigInt(), fc.bigInt(), (a, b) => {
       const ma = Money.fromMinor(a, "USD");
       const mb = Money.fromMinor(b, "USD");
