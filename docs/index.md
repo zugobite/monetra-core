@@ -38,6 +38,7 @@ It provides everything you need for correct money handling:
 
 ## Guides
 
+- [Upgrading to 0.3](./guides/upgrading-to-0.3.md)
 - [Allocation & Splitting](./guides/allocation.md)
 - [Formatting & Parsing](./guides/formatting.md)
 - [Custom Tokens](./guides/custom-tokens.md)
