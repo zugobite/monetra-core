@@ -277,14 +277,18 @@ try {
 
 ### Error Code Reference
 
-| Code                         | Constant                              | Description                        |
-| ---------------------------- | ------------------------------------- | ---------------------------------- |
-| `MONETRA_CURRENCY_MISMATCH`  | `MonetraErrorCode.CURRENCY_MISMATCH`  | Operations on different currencies |
-| `MONETRA_ROUNDING_REQUIRED`  | `MonetraErrorCode.ROUNDING_REQUIRED`  | Division requires rounding mode    |
-| `MONETRA_INVALID_PRECISION`  | `MonetraErrorCode.INVALID_PRECISION`  | Too many decimal places            |
-| `MONETRA_INVALID_ARGUMENT`   | `MonetraErrorCode.INVALID_ARGUMENT`   | A value that cannot be used        |
-| `MONETRA_INSUFFICIENT_FUNDS` | `MonetraErrorCode.INSUFFICIENT_FUNDS` | For your own balance checks        |
-| `MONETRA_OVERFLOW`           | `MonetraErrorCode.OVERFLOW`           | For your own limits                |
+| Code                         | Constant                              | Description                                                                                          |
+| ---------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `MONETRA_CURRENCY_MISMATCH`  | `MonetraErrorCode.CURRENCY_MISMATCH`  | Operations on different currencies                                                                   |
+| `MONETRA_ROUNDING_REQUIRED`  | `MonetraErrorCode.ROUNDING_REQUIRED`  | The result does not fit and no rounding mode is given                                                |
+| `MONETRA_INVALID_PRECISION`  | `MonetraErrorCode.INVALID_PRECISION`  | Too many decimal places, or the same code with other decimals                                        |
+| `MONETRA_INVALID_ARGUMENT`   | `MonetraErrorCode.INVALID_ARGUMENT`   | A value that cannot be used, such as text that is no amount, an unknown currency or division by zero |
+| `MONETRA_INSUFFICIENT_FUNDS` | `MonetraErrorCode.INSUFFICIENT_FUNDS` | For your own balance checks                                                                          |
+| `MONETRA_OVERFLOW`           | `MonetraErrorCode.OVERFLOW`           | For your own limits                                                                                  |
+
+An `InvalidArgumentError` has the code `MONETRA_INVALID_ARGUMENT`. Use the code rather than the message, which can change.
+
+Changing an amount, which is frozen, throws the `TypeError` that JavaScript uses for this.
 
 ---
 
