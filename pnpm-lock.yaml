@@ -17,6 +17,9 @@ importers:
       fast-check:
         specifier: ^5.0.1
         version: 5.0.1
+      monetra-core-published:
+        specifier: npm:monetra-core@0.2.0
+        version: monetra-core@0.2.0
       prettier:
         specifier: ^3.10.3
         version: 3.10.3
@@ -806,6 +809,10 @@ packages:
   mlly@1.8.2:
     resolution: {integrity: sha512-d+ObxMQFmbt10sretNDytwt85VrbkhhUA/JBGm1MPaWJ65Cl4wOgLaB1NYvJSZ0Ef03MMEU/0xpPMXUIQ29UfA==}
 
+  monetra-core@0.2.0:
+    resolution: {integrity: sha512-luSdWVsqHNAA3yGrTVBdLTougb1p6gYr35GrlgwQns1SNhIAiR6jTGrRVjqnH97PfbajOXQ06Ywe7WuMSWt9Og==}
+    engines: {node: '>=18'}
+
   mz@2.7.0:
     resolution: {integrity: sha512-z81GNO7nnYMEhrGh9LeymoE4+Yr0Wn5McHIZMK5cfQCl+NDX08sCZgUc9/6MHni9IWuFLm1Z3HTCXu2z9fN62Q==}
 
@@ -1566,6 +1573,8 @@ snapshots:
       pathe: 2.0.3
       pkg-types: 1.3.1
       ufo: 1.6.4
+
+  monetra-core@0.2.0: {}
 
   mz@2.7.0:
     dependencies:

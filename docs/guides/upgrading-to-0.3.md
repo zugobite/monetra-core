@@ -67,7 +67,7 @@ Marathi and Malayalam change like Tamil. The exact text depends on your Node.js 
 | Call | Input | Do this instead |
 | --- | --- | --- |
 | `parseLocaleString`, `parseLocaleToMinor` | `"5k"`, `"$1.5M"`, `"1.5 million"`, `"50%"`, `"Total: 5.00"` | Ask the user to correct the amount |
-| | `",50"` for en-US, `".50"` for de-DE | Use the locale the amount was written in |
+| | `",50"` for en-US, `".50"` for de-DE and fr-FR | Use the locale the amount was written in |
 | | `"5.-"`, `"100/-"`, `"100 (incl. VAT)"` | Pass only the amount |
 | | `""`, `"abc"` | Check for empty text first |
 | `registerCurrency`, and calls with a currency object | Decimals that are not a whole number of zero or more, such as `"2"` | Use a number |
