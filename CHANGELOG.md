@@ -7,21 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2027-01-02
+
+This version corrects wrong amounts, and has breaking changes: some input that gave a wrong result now throws, and some results differ. Read the [upgrade guide](docs/guides/upgrading-to-0.3.md) first. The money code is the same as in [Monetra 4.0.0](https://github.com/zugobite/monetra/blob/main/CHANGELOG.md).
+
+### Added
+
+- An [upgrade guide](docs/guides/upgrading-to-0.3.md) from 0.2.0.
+
+### Changed
+
+- Amounts use the separators for money instead of those for plain numbers: `1'234.50 CHF` in fr-CH and `€ 1.234.567,50` in de-AT. A few languages, such as Marathi and Tamil, group digits differently too, as `Intl` does. `parseLocaleString` reads the new and the old form.
+- Every error extends `MonetraError` and has a code, as the documentation said. Most messages are the same. Errors that were a plain `Error` have another `name` now, mostly `InvalidArgumentError`.
+
 ### Fixed
 
 - `parseLocaleString` and `parseLocaleToMinor` returned a wrong amount for text that they now refuse:
-  - `"5k"`, `"$1.5M"`, `"1.5 million"` and `"50%"` lost the text that changes the amount. Only currency symbols, codes and names are accepted around it now, so text such as `"Total: 5.00"` throws too.
+  - `"5k"`, `"$1.5M"`, `"1.5 million"` and `"50%"` lost the text that changes the amount. Only currency symbols, codes and names in the language of the locale are accepted around it now, so text such as `"Total: 5.00"` throws too.
   - `",50"` in en-US and `".50"` in de-DE were read as 50.
   - `"5.-"` and `"100/-"` were read as negative.
-- `parseLocaleString("$100.00 (USD)")` was negative because of the brackets. So were names with a hyphen, such as `"5 US-Dollar"`. Both are positive now, and `"USD.50"` is 0.50 instead of 50.
+- `parseLocaleString("$100.00 (USD)")` was negative because of the brackets. So were names with a hyphen, such as the German `"5 US-Dollar"`. Both are positive now, and `"USD.50"` is 0.50 instead of 50.
 - `parseLocaleString` throws for text without digits, instead of returning an empty string.
 - `Money.fromFloat` changed amounts of 16 digits or more: `12345678901234.56` became `12345678901234.60`. For currencies with 18 decimals, this also keeps the residue of a calculation: `0.1 + 0.2` ETH is `0.30000000000000004`.
-- Amounts use the separators for money instead of those for plain numbers: `1'234.50 CHF` in fr-CH and `€ 1.234.567,50` in de-AT. A few languages, such as Marathi and Tamil, group digits differently too, as `Intl` does. `parseLocaleString` reads the new and the old form.
 - A token defined with lowercase letters, such as `wETH`, is found by that code. Its stored code stays in capitals.
 - `registerCurrency`, and every function that takes a currency object, refuse decimals that are not a whole number of zero or more.
 - `Converter.convert` and `MoneyBag.get` throw `InvalidPrecisionError` when the code matches but the decimals differ. They returned an amount with the wrong decimals.
 - `Money.split` refuses anything but a whole number of 1 or more. `split("3")` returned one part.
-- Every error extends `MonetraError` and has a code, as the documentation said. Messages are the same. Errors that were a plain `Error` have another `name` now, mostly `InvalidArgumentError`.
 
 ## [0.2.0] - 2026-12-28
 

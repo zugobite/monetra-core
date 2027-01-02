@@ -194,6 +194,7 @@ Full documentation is available in the [docs](docs/index.md) directory:
 
 **Guides**
 
+- [Upgrading to 0.3](docs/guides/upgrading-to-0.3.md)
 - [Precise Allocation](docs/guides/allocation.md)
 - [Custom Tokens](docs/guides/custom-tokens.md)
 - [Error Handling](docs/guides/error-handling.md)
